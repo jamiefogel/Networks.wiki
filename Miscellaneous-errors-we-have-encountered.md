@@ -1,3 +1,5 @@
+# Value Error while running `torch_mle`: `ValueError: Log-likelihood is NAN on iteration 100000`
+
 We have encountered the following error while running `torch_mle`:
 ```
   File "/Users/jfogel/NetworksGit/Code/Modules/torch_mle.py", line 115, in torch_mle
