@@ -1,4 +1,4 @@
-Installing packages for Python 3.69
+Installing packages for Python 3.6.9
 ```
 sudo su -                                                     (this is to go to the root)
 pip3 --proxy http://cache.ipea.gov.br:3128/ install scipy     (this is to install the package e.g. scipy)
