@@ -15,13 +15,19 @@ su p13861161                         (this gets us back to the user environment)
 ```
 
 
---------------------------------
 
-**BEFORE SETTING THE IPEA PROXY AS A GLOBAL OPTION DONE USING:**
+***
+
+**SETTING THE PIP PROXY TO THE USUAL IPEA PROXY AS A GLOBAL OPTION**
+After running the lines below, we don't need to always specify a proxy when running pip.
 ```
 pip3 config set global.proxy http://cache.ipea.gov.br:3128
 python3.10 -m pip config set global.proxy http://cache.ipea.gov.br:3128
 ```
+
+
+***
+**COMMANDS FOR INSTALLING PACKAGES WHILE SPECIFYING THE PROXY**
 
 Installing packages for Python 3.6.9
 ```
