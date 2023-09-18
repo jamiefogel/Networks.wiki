@@ -4,7 +4,7 @@ This is the new way to mount directories in the graph-tool linux server as of Se
 
 **DATA DIRECTORY**
 
-`sudo mount -t cifs //storage6/bases/DADOS/RESTRITO/RAIS ~/rais -o username=p13861161,rw,uid=$(id -u),gid=$(id -g)`
+`sudo mount -t cifs //storage6/bases/DADOS/RESTRITO/RAIS ~/rais/RAIS -o username=p13861161,rw,uid=$(id -u),gid=$(id -g)`
 
 
 **WORKING DIRECTORY**
