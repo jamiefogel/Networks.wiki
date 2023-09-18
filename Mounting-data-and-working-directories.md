@@ -1,4 +1,4 @@
-After logging into the graph-tool server, we can mount the following directories with the commands:
+This is the new way to mount directories in the graph-tool linux server as of Sep 2023. After logging into the server, we can mount the following directories with the commands:
 
 
 
