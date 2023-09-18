@@ -2,12 +2,12 @@ After logging into the graph-tool server, we can mount the following directories
 
 
 
-DATA DIRECTORY
+**DATA DIRECTORY**
 
 `sudo mount -t cifs //storage6/bases/DADOS/RESTRITO/RAIS ~/rais -o  username=p13861161`
 
 
-WORKING DIRECTORY
+**WORKING DIRECTORY**
 
 `sudo mount -t cifs //storage6/usuarios/labormkt_rafaelpereira ~/labormkt -o username=p13861161`
 
