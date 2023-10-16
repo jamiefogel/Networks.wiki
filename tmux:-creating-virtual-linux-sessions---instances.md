@@ -18,3 +18,6 @@
 
 `rename-session session_name`
 
+## How to run python code within tmux
+
+Run it interactively in emacs or command line python within tmux. 
