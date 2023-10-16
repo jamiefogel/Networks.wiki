@@ -21,3 +21,7 @@
 ## How to run python code within tmux
 
 Run it interactively in emacs or command line python within tmux. 
+
+
+## To kill a session without entering it
+`tmux kill-session -t session_name_or_id`
