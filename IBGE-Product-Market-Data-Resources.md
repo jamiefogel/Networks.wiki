@@ -1,0 +1,1 @@
+Table 10.2 from this link seems to have annual value added for 68 industries for 2010--2011: https://www.ibge.gov.br/en/statistics/economic/national-accounts/17173-system-of-national-accounts-brazil.html?=&t=downloads
