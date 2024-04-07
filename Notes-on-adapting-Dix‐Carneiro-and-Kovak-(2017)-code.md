@@ -1,1 +1,2 @@
 * It seems that they have the variable idade (age) in all years. In our data we have fx_etaria, which is a categorical version of age, for 1993 and earlier. I believe their idade variable is also categorical for <=93 and they do some recoding to get categorical age in 0b_Panel_1986_2010.do. I think we can make their code consistent with our data by simply loading fx_etaria pre-1994 and then renaming it to idade. 
+* `mmc` is their microregion code. They do some manipulating to ensure consistency over time; I'm not yet sure how this works. 
