@@ -14,12 +14,12 @@
 # Breakdown of how the RTR variable is created in `figure_2.do`
 1. `../Data_Census/code_sample.dta` is processed to create `../Data/lambda.dta`. This data set is uniquely identified by `mmc` and `indmatch` and contains the variable `lambda` which is the share of regional labor initially allocated to tradable industry i. If we sum lambda by region (`mmc`) it produces a value of 1 for each region: ` collapse (sum) lambda, by(mmc)`
 2. Merge on "thetas", which I think is what is called φ in the paper (equation 1): `merge m:1 indmatch using ../Data_Other/theta_indmatch`. This data set is uniquely identified by `indmatch`. The variable theta has a min of 0.32, max of 0.89,and mean of 0.63. In the paper, φ is the cost share of non labor factors so it makes sense that this would range from 032 to 0.89 with a mean of 0.63.
-3. Creates the betas (weights on the trade shocks in equation 1; analogous to the shares in a Bartik instrument) in a variety of ways:
-  * "including nontradables, with theta adjustment" [note that the comment on line 66 says "including nontradables, without theta adjustment" but I'm almost positive it should be "including nontradables, with theta adjustment"]. In this case the betas are just equal to the lambdas. I am guessing we will want to use this measure for simplicity as long as the results are approximately the same. 
-  * "including nontradables, with theta adjustment"
-  * "omitting nontradables, without theta adjustment"
-  * "omitting nontradables, with theta adjustment"
-    - I think this is their preferred spec. 
-  These variables are saved in `../Data/beta_indmatch.dta`
+3. Creates the betas (weights on the trade shocks in equation 1; analogous to the shares in a Bartik instrument) in a variety of ways. These variables are saved in `../Data/beta_indmatch.dta`.
+    * "including nontradables, with theta adjustment" [note that the comment on line 66 says "including nontradables, without theta adjustment" but I'm almost positive it should be "including nontradables, with theta adjustment"]. In this case the betas are just equal to the lambdas. I am guessing we will want to use this measure for simplicity as long as the results are approximately the same. 
+    * "including nontradables, with theta adjustment"
+    * "omitting nontradables, without theta adjustment"
+    * "omitting nontradables, with theta adjustment"
+      - I think this is their preferred spec. 
+  
 
 
