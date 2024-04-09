@@ -1,3 +1,4 @@
+# Miscellaneous Notes
 * It seems that they have the variable `idade` (age) in all years. In our data we have `fx_etaria`, which is a categorical version of age, for 1993 and earlier. I believe their `idade` variable is also categorical for <=93 and they do some recoding to get categorical age in `0b_Panel_1986_2010.do`. I think we can make their code consistent with our data by simply loading `fx_etaria` pre-1994 and then renaming it to `idade`. 
 * `mmc` is their microregion code. They do some manipulating to ensure consistency over time; I'm not yet sure how this works. 
 * `rtr_kume_main` is the trade shock variable that is the independent variable of interest in equation (3). It comes from the data set `Data/rtc_kume.dta`. That data set is uniquely identified by `mmc` and contains various different RTR measures. "Kume" refers to the fact that the tariff data comes from Kume et al. (2003).
@@ -10,5 +11,15 @@
   * In figure_2.do `rtc_kume_main` is defined using `rename rtc_kume_t_theta_1990_1995 rtc_kume_main` https://github.com/jamiefogel/Networks/blob/832d4c59e0b4fcb6bd3fb292c31067d9856631c8/Code/DixCarneiro_Kovak_2017/Codes_Other/figure_2.do#L138:149. 
 
 
-Breakdown of how the RTR variable is created in `figure_2.do`
-1. `../Data_Census/code_sample.dta` is processed to create `../Data/lambda.dta`. This data set is uniquely identified by `mmc` and `indmatch` and contains the variable `lambda` which is the share of regional labor initially allocated to tradable industry i
+# Breakdown of how the RTR variable is created in `figure_2.do`
+1. `../Data_Census/code_sample.dta` is processed to create `../Data/lambda.dta`. This data set is uniquely identified by `mmc` and `indmatch` and contains the variable `lambda` which is the share of regional labor initially allocated to tradable industry i. If we sum lambda by region (`mmc`) it produces a value of 1 for each region: ` collapse (sum) lambda, by(mmc)`
+2. Merge on "thetas", which I think is what is called φ in the paper (equation 1): `merge m:1 indmatch using ../Data_Other/theta_indmatch`. This data set is uniquely identified by `indmatch`. The variable theta has a min of 0.32, max of 0.89,and mean of 0.63. In the paper, φ is the cost share of non labor factors so it makes sense that this would range from 032 to 0.89 with a mean of 0.63.
+3. Creates the betas (weights on the trade shocks in equation 1; analogous to the shares in a Bartik instrument) in a variety of ways:
+  * "including nontradables, with theta adjustment" [note that the comment on line 66 says "including nontradables, without theta adjustment" but I'm almost positive it should be "including nontradables, with theta adjustment"]. In this case the betas are just equal to the lambdas. I am guessing we will want to use this measure for simplicity as long as the results are approximately the same. 
+  * "including nontradables, with theta adjustment"
+  * "omitting nontradables, without theta adjustment"
+  * "omitting nontradables, with theta adjustment"
+    - I think this is their preferred spec. 
+  These variables are saved in `../Data/beta_indmatch.dta`
+
+
