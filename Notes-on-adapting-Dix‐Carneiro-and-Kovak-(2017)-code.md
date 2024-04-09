@@ -8,4 +8,7 @@
   
   * The line: `gen rtr_kume_main = -rtc_kume_main` occurs in lots of do files
   * In figure_2.do `rtc_kume_main` is defined using `rename rtc_kume_t_theta_1990_1995 rtc_kume_main` https://github.com/jamiefogel/Networks/blob/832d4c59e0b4fcb6bd3fb292c31067d9856631c8/Code/DixCarneiro_Kovak_2017/Codes_Other/figure_2.do#L138:149. 
-  
+
+
+Breakdown of how the RTR variable is created in `figure_2.do`
+1. `../Data_Census/code_sample.dta` is processed to create `../Data/lambda.dta`. This data set is uniquely identified by `mmc` and `indmatch` and contains the variable `lambda` which is the share of regional labor initially allocated to tradable industry i
