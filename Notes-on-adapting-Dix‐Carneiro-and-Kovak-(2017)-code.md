@@ -26,7 +26,14 @@
 5. Create weighted (by beta) averages of the tariff changes. 
     * Does this for the 4 combinations of {theta, no theta} X {omitting nontradables, including nontradables}
     * Also does this for tariff changes and something else called `erp` which also comes from  `../Data/tariff_chg_kume` and is renamed to `rec_kume_main`. The `era` variables replace nominal tariffs with "Effective Rates of Protection." Effective rates of protection capture the overall effect of liberalization on producers in a given industry, accounting for tariff changes on industry inputs and outputs. According to [Appendix B.7](https://assets.aeaweb.org/asset-server/files/7168.pdf) the tariffs and erp are correlated 0.99 so I'm happy ignoring erp. 
+6. The preferred RTR measure `rtc_kume_main` is a renamed version of `rtc_kume_t_theta_1990_1995`. This corresponds to RTR_r in equation (2). It (i) does the "theta adjustment" (phi in the paper) and (ii) omits nontradables. 
 
 
 
 * The preferred variable is ``rtc_kume_t_theta_1990_1995`` which is renamed to `rtc_kume_main`and then used in `1_Main_Regressions_Earnings.do` (renamed from `rtr_kume_main` to `rtc_kume_main` in line 99 of `1_Main_Regressions_Earnings.do`) and analogously in `2_Main_Regressions_Employment.do`. 
+
+
+# Questions/next steps:
+1. Their measure of region is some sort of time-consistent micro region. Need to figure out how to map this to our micro regions and/or codemuns.
+2. How does their industry measure `indmatch` map to notions of industry that we have? 
+    - From [Appendix A.2](https://assets.aeaweb.org/asset-server/files/7168.pdf): "Establishment industry is reported using the Subsetor IBGE classification, which includes 12 manufacturing industries, 2 primary industries, 11 nontradable industries, and 1 other/ignored... A less aggregate industry classification (CNAE) is available from 1994 onward, but we need a consistent classification from 1986-2010, so we use Subsetor IBGE." We have the corresponding variable `subs_ibge` that we should pull and start using. 
