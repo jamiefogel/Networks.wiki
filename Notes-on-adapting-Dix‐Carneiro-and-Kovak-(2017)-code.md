@@ -23,6 +23,9 @@
       - I think this is their preferred spec. 
 4. Merge the tariff changes from Kume et al (`../Data/tariff_chg_kume`, created in figure_1.do) onto the the betas data from above. 
     * `tariff_chg_kume.dta` is uniquely identified by `indmatch`. There is no value for nontradables (`indmatch=99`)
+5. Create weighted (by beta) averages of the tariff changes. 
+    * Does this for the 4 combinations of {theta, no theta} X {omitting nontradables, including nontradables}
+    * Also does this for tariff changes and something else called `erp` which also comes from  `../Data/tariff_chg_kume` and is renamed to `rec_kume_main`. The `era` variables replace nominal tariffs with "Effective Rates of Protection." Effective rates of protection capture the overall effect of liberalization on producers in a given industry, accounting for tariff changes on industry inputs and outputs. According to [Appendix B.7](https://assets.aeaweb.org/asset-server/files/7168.pdf) the tariffs and erp are correlated 0.99 so I'm happy ignoring erp. 
 
 
 
