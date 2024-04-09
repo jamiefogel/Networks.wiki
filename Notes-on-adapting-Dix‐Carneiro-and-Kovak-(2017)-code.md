@@ -2,3 +2,4 @@
 * `mmc` is their microregion code. They do some manipulating to ensure consistency over time; I'm not yet sure how this works. 
 * `rtr_kume_main` is the trade shock variable that is the independent variable of interest in equation (3). It comes from the data set `Data/rtc_kume.dta`. That data set is uniquely identified by `mmc` and contains various different RTR measures. "Kume" refers to the fact that the tariff data comes from Kume et al. (2003).
   *  Where is `Data/rtc_kume.dta` created? What is the mapping from the raw tariff data to these variables?
+* In figure_2.do `rtc_kume_main` is defined using `rename rtc_kume_t_theta_1990_1995 rtc_kume_main` https://github.com/jamiefogel/Networks/blob/832d4c59e0b4fcb6bd3fb292c31067d9856631c8/Code/DixCarneiro_Kovak_2017/Codes_Other/figure_2.do#L138:149
