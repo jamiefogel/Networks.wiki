@@ -18,8 +18,12 @@
     * "including nontradables, with theta adjustment" [note that the comment on line 66 says "including nontradables, without theta adjustment" but I'm almost positive it should be "including nontradables, with theta adjustment"]. In this case the betas are just equal to the lambdas. I am guessing we will want to use this measure for simplicity as long as the results are approximately the same. 
     * "including nontradables, with theta adjustment"
     * "omitting nontradables, without theta adjustment"
+      - I believe that nontradables are indmatch==99
     * "omitting nontradables, with theta adjustment"
       - I think this is their preferred spec. 
-  
+4. Merge the tariff changes from Kume et al (`../Data/tariff_chg_kume`, created in figure_1.do) onto the the betas data from above. 
+    * `tariff_chg_kume.dta` is uniquely identified by `indmatch`. There is no value for nontradables (`indmatch=99`)
 
 
+
+* The preferred variable is ``rtc_kume_t_theta_1990_1995`` which is renamed to `rtc_kume_main`and then used in `1_Main_Regressions_Earnings.do` (renamed from `rtr_kume_main` to `rtc_kume_main` in line 99 of `1_Main_Regressions_Earnings.do`) and analogously in `2_Main_Regressions_Employment.do`. 
