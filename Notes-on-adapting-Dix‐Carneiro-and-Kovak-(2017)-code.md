@@ -39,3 +39,13 @@
     - From [Appendix A.2](https://assets.aeaweb.org/asset-server/files/7168.pdf): "Establishment industry is reported using the Subsetor IBGE classification, which includes 12 manufacturing industries, 2 primary industries, 11 nontradable industries, and 1 other/ignored... A less aggregate industry classification (CNAE) is available from 1994 onward, but we need a consistent classification from 1986-2010, so we use Subsetor IBGE." We have the corresponding variable `subs_ibge` that we should pull and start using. 
 3. Our regional earnings premia do not match theirs. Check to see how correlated they are. If highly correlated, then hopefully we can just ignore discrepancies. 
   - I checked the regressions in 1a_RegionalEarningsPremia_jsf and they have 24 industries and we have 26. This might be part of the discrepancy. 
+  - I may have it now. Their `subs_ibge` variable is coded differently than ours and they drop a couple values. As a result we are not dropping these values. The following code should resolve the issue:
+```
+recode subs_ibge (1 = 4405) (2 = 4516) (3 = 4511) (4 = 4510) (5 = 4508) ///
+                 (6 = 4515) (7 = 4514) (8 = 4517) (9 = 4507) (10 = 4512) ///
+                 (11 = 4513) (12 = 4509) (13 = 4506) (14 = 4618) (15 = 3304) ///
+                 (16 = 2203) (17 = 2202) (18 = 5823) (19 = 5820) (20 = 5825) ///
+                 (21 = 5821) (22 = 5824) (23 = 5822) (24 = 5719) (25 = 1101) ///
+                 (26 = 9999), gen(new_subs_ibge)
+
+```
