@@ -37,3 +37,5 @@
 1. Their measure of region is some sort of time-consistent micro region. Need to figure out how to map this to our micro regions and/or codemuns.
 2. How does their industry measure `indmatch` map to notions of industry that we have? 
     - From [Appendix A.2](https://assets.aeaweb.org/asset-server/files/7168.pdf): "Establishment industry is reported using the Subsetor IBGE classification, which includes 12 manufacturing industries, 2 primary industries, 11 nontradable industries, and 1 other/ignored... A less aggregate industry classification (CNAE) is available from 1994 onward, but we need a consistent classification from 1986-2010, so we use Subsetor IBGE." We have the corresponding variable `subs_ibge` that we should pull and start using. 
+3. Our regional earnings premia do not match theirs. Check to see how correlated they are. If highly correlated, then hopefully we can just ignore discrepancies. 
+  - I checked the regressions in 1a_RegionalEarningsPremia_jsf and they have 24 industries and we have 26. This might be part of the discrepancy. 
