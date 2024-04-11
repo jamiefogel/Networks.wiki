@@ -68,3 +68,4 @@
 	replace subs_ibge = "2203" if subs_ibge=="16"
 	replace subs_ibge = "5719" if subs_ibge=="24"
 ```
+  - Note that the variable `subs_ibge` is used as a control for regional earnings premia regressions on RAIS but is not outside of RAIS. Thus it doesn't directly map to `indmatch` as far as I can tell. 
