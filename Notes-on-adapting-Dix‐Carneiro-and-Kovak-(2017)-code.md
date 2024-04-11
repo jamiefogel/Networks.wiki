@@ -72,3 +72,6 @@
 	replace subs_ibge = "2203" if subs_ibge=="16"
 	replace subs_ibge = "5719" if subs_ibge=="24"
 ```
+4. Merge iotas and gammas onto some sort of longitudinal data, e.g. whatever we use for the regional earnings premia regressions. 
+  - See what the match rate is. 
+  - Start trying to run regressions
