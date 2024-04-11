@@ -41,11 +41,30 @@
   - I checked the regressions in 1a_RegionalEarningsPremia_jsf and they have 24 industries and we have 26. This might be part of the discrepancy. 
   - I may have it now. Their `subs_ibge` variable is coded differently than ours and they drop a couple values. As a result we are not dropping these values. The following code should resolve the issue:
 ```
-recode subs_ibge (1 = 4405) (2 = 4516) (3 = 4511) (4 = 4510) (5 = 4508) ///
-                 (6 = 4515) (7 = 4514) (8 = 4517) (9 = 4507) (10 = 4512) ///
-                 (11 = 4513) (12 = 4509) (13 = 4506) (14 = 4618) (15 = 3304) ///
-                 (16 = 2203) (17 = 2202) (18 = 5823) (19 = 5820) (20 = 5825) ///
-                 (21 = 5821) (22 = 5824) (23 = 5822) (24 = 5719) (25 = 1101) ///
-                 (26 = 9999), gen(new_subs_ibge)
-
+	replace subs_ibge = "9999" if subs_ibge=="26" // This one is sketchy
+	replace subs_ibge = "5822" if subs_ibge=="23"
+	replace subs_ibge = "4405" if subs_ibge=="01"
+	replace subs_ibge = "4509" if subs_ibge=="12"
+	replace subs_ibge = "5824" if subs_ibge=="22"
+	replace subs_ibge = "1101" if subs_ibge=="25"
+	replace subs_ibge = "4517" if subs_ibge=="08"
+	replace subs_ibge = "4618" if subs_ibge=="14"
+	replace subs_ibge = "4516" if subs_ibge=="02"
+	replace subs_ibge = "4508" if subs_ibge=="05"
+	replace subs_ibge = "4514" if subs_ibge=="07"
+	replace subs_ibge = "4507" if subs_ibge=="09"
+	replace subs_ibge = "4515" if subs_ibge=="06"
+	replace subs_ibge = "4510" if subs_ibge=="04"
+	replace subs_ibge = "2202" if subs_ibge=="17"
+	replace subs_ibge = "4512" if subs_ibge=="10"
+	replace subs_ibge = "4511" if subs_ibge=="03"
+	replace subs_ibge = "4506" if subs_ibge=="13"
+	replace subs_ibge = "4513" if subs_ibge=="11"
+	replace subs_ibge = "5823" if subs_ibge=="18"
+	replace subs_ibge = "3304" if subs_ibge=="15"
+	replace subs_ibge = "5825" if subs_ibge=="20"
+	replace subs_ibge = "5820" if subs_ibge=="19"
+	replace subs_ibge = "5821" if subs_ibge=="21"
+	replace subs_ibge = "2203" if subs_ibge=="16"
+	replace subs_ibge = "5719" if subs_ibge=="24"
 ```
