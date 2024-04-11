@@ -37,6 +37,9 @@
 1. Their measure of region is some sort of time-consistent micro region. Need to figure out how to map this to our micro regions and/or codemuns.
 2. How does their industry measure `indmatch` map to notions of industry that we have? 
     - From [Appendix A.2](https://assets.aeaweb.org/asset-server/files/7168.pdf): "Establishment industry is reported using the Subsetor IBGE classification, which includes 12 manufacturing industries, 2 primary industries, 11 nontradable industries, and 1 other/ignored... A less aggregate industry classification (CNAE) is available from 1994 onward, but we need a consistent classification from 1986-2010, so we use Subsetor IBGE." We have the corresponding variable `subs_ibge` that we should pull and start using. 
+  - Note that the variable `subs_ibge` is used as a control for regional earnings premia regressions on RAIS but is not outside of RAIS. Thus it doesn't directly map to `indmatch` as far as I can tell. 
+  - I believe that `indmatch` corresponds to the "Consistent Industry Classification Across Censuses and Tariff Data" in Appendix Table A.1. All nontradables are combined into a single industry: `indmatch=99`. 
+  - The question is, how do I map indmatch to something on RAIS? `[Code/DixCarneiro_Kovak_2017/Data_Census/code_sample_1970.do](https://github.com/jamiefogel/Networks/blob/832d4c59e0b4fcb6bd3fb292c31067d9856631c8/Code/DixCarneiro_Kovak_2017/Data_Census/code_sample_1970.do#L38)` might be helpful. Also `[Code/DixCarneiro_Kovak_2017/Data_Other/Data_Other_Descriptions.txt](https://github.com/jamiefogel/Networks/blob/832d4c59e0b4fcb6bd3fb292c31067d9856631c8/Code/DixCarneiro_Kovak_2017/Data_Other/Data_Other_Descriptions.txt#L46)`. Also https://github.com/jamiefogel/Networks/blob/832d4c59e0b4fcb6bd3fb292c31067d9856631c8/Code/DixCarneiro_Kovak_2017/Data_Census/code_sample_1980.do#L31
 3. Our regional earnings premia do not match theirs. Check to see how correlated they are. If highly correlated, then hopefully we can just ignore discrepancies. 
   - I checked the regressions in 1a_RegionalEarningsPremia_jsf and they have 24 industries and we have 26. This might be part of the discrepancy. 
   - I may have it now. Their `subs_ibge` variable is coded differently than ours and they drop a couple values. As a result we are not dropping these values. The following code should resolve the issue:
@@ -68,4 +71,3 @@
 	replace subs_ibge = "2203" if subs_ibge=="16"
 	replace subs_ibge = "5719" if subs_ibge=="24"
 ```
-  - Note that the variable `subs_ibge` is used as a control for regional earnings premia regressions on RAIS but is not outside of RAIS. Thus it doesn't directly map to `indmatch` as far as I can tell. 
