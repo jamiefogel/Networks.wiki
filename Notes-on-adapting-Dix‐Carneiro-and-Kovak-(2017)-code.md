@@ -37,8 +37,6 @@
 1. Their measure of region is some sort of time-consistent micro region. Need to figure out how to map this to our micro regions and/or codemuns.
   - I think the answer is to use the data set `DixCarneiro_Kovak_2017/Data_Other/rais_codemun_to_mmc_1970_2010.dta`
   - Update: yes this has a match rate to our RAIS data set of 99%
-***
-
 2. How does their industry measure `indmatch` map to notions of industry that we have? 
     - From [Appendix A.2](https://assets.aeaweb.org/asset-server/files/7168.pdf): "Establishment industry is reported using the Subsetor IBGE classification, which includes 12 manufacturing industries, 2 primary industries, 11 nontradable industries, and 1 other/ignored... A less aggregate industry classification (CNAE) is available from 1994 onward, but we need a consistent classification from 1986-2010, so we use Subsetor IBGE." We have the corresponding variable `subs_ibge` that we should pull and start using. 
   - Note that the variable `subs_ibge` is used as a control for regional earnings premia regressions on RAIS but is not outside of RAIS. Thus it doesn't directly map to `indmatch` as far as I can tell. 
