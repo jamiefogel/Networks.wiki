@@ -45,7 +45,7 @@
   -  They provide tariffs by `subs_ibge` in `kume_subsibge.dta`. That data set is uniquely identified by `subsibge` and `year`. It also has a variable `subsibge_rais` that is a 1:1 mapping with `subsibge` and I believe corresponds to the different encoding of `subs_ibge` in their version of RAIS. They only have 14 subsectors in `kume_subsibge.dta`; I believe these correspond to only the tradable sectors. My tentative plan is to just use the tariff changes in `../Data/tariff_chg_kume_subsibge` (derived from `kume_subsibge.dta`) rather than those in `../Data/tariff_chg_kume` (and used in `figure_2.do`).
 3. Our regional earnings premia do not match theirs. Check to see how correlated they are. If highly correlated, then hopefully we can just ignore discrepancies. 
   - I checked the regressions in 1a_RegionalEarningsPremia_jsf and they have 24 industries and we have 26. This might be part of the discrepancy. 
-  - I may have it now. Their `subs_ibge` variable is coded differently than ours and they drop a couple values. As a result we are not dropping these values. The following code should resolve the issue:
+  - SOLVED. Our sample sizes are slightly different than theirs but the regional earnings premia are correlated >0.99 so I'm calling this good enough. Their `subs_ibge` variable is coded differently than ours and they drop a couple values. As a result we are not dropping these values. The following code resolves the issue:
 ```
 	replace subs_ibge = "9999" if subs_ibge=="26" // This one is sketchy
 	replace subs_ibge = "5822" if subs_ibge=="23"
