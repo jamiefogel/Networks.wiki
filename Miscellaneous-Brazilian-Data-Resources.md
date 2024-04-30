@@ -1,1 +1,3 @@
 https://econweb.ucsd.edu/muendler/html/brazil.html
+- CBO1994 codes in English: https://econweb.ucsd.edu/muendler/download/brazil/cbo/cbotrans.csv'
+- Crosswalk between CBO1994 and ISCO88: https://econweb.ucsd.edu/muendler/download/brazil/cbo/cbo-isco-conc.csv. ISCO88 is an international occupation classification system and is more aggregated than CBO1994 (390 occupations for ISCO88 vs 2,355 for CBO1994). 
