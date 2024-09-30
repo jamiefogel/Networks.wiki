@@ -6,7 +6,7 @@
 
 `conda env list `
 
-* create a new environment called 'rafa'
+* create a new environment called 'ENVIRONMENT-NAME'
 
 `conda create --name ENVIRONMENT-NAME python=3.12`
 
