@@ -2,7 +2,7 @@
 
 * go to the windows menu and look for the Anaconda prompt (not the powershell prompt)
 
-* List existing environments (@ C:\ProgramData\anaconda3\envs\rafa)
+* List existing environments (@ C:\ProgramData\anaconda3\envs)
 `conda env list `
 
 * create a new environment called 'rafa'
