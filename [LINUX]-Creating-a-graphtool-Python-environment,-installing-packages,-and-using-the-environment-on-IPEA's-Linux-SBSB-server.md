@@ -3,7 +3,6 @@
 * Go to root with sudo privileges
 
 `sudo su`
-
 * Enable proxy connection
 `export http_proxy="http://cache.ipea.gov.br:3128/"`
 `export https_proxy="http://cache.ipea.gov.br:3128/"`
