@@ -4,11 +4,15 @@
 
 `sudo su`
 
-* Enable proxy connection
+* Enable proxy connection (temporarily)
 
 `export http_proxy="http://cache.ipea.gov.br:3128/"`
 
 `export https_proxy="http://cache.ipea.gov.br:3128/"`
+
+* Or enable proxy connection (permanently) by adding the two lines above to the ~/.bashrc by doing
+
+`nano ~/.bashrc` (paste the two lines at the end of the file, CRTL+O to save it, enter, and CRTL+X to exit)
 
 * On your browser, get the link to the latest miniconda from https://docs.anaconda.com/miniconda/
 * Download the file with the link e.g.:
@@ -60,6 +64,10 @@
 `export http_proxy="http://cache.ipea.gov.br:3128/"`
 
 `export https_proxy="http://cache.ipea.gov.br:3128/"`
+
+* Or enable proxy connection (permanently) by adding the two lines above to the ~/.bashrc by doing
+
+`nano ~/.bashrc` (paste the two lines at the end of the file, CRTL+O to save it, enter, and CRTL+X to exit)
 
 * Enter in our environment
 
