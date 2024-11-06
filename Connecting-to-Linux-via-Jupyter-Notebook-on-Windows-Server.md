@@ -23,5 +23,7 @@ conda activate labor_gt
 On the Linux server, you can start a Jupyter Notebook server to use as a remote kernel, which can be accessed through the SSH tunnel:
 
 ```bash
-jupyter notebook --no-browser --port=8888
+jupyter notebook
 ```
+
+This will print a bunch of text in the terminal. Look for the text _To access the server, open this file in a browser:_. This will be followed by a few options. The one that has seemed to work is the one that begins with `http://graphtool-prod:`. Copy this text and paste it as a url into a web browser and this should open our home folder in a Jupyter
