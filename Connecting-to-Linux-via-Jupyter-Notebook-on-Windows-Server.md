@@ -16,10 +16,12 @@ Note: I have saved this configuration in PuTTY as 10.1.1.226 - Jupyter Notebook 
 ### Step 2: Start a Jupyter Notebook on the Linux Server (Optional for Spyder Kernel)
 
 First activate our environment by entering in the PuTTY terminal 
+
 ```bash
 conda activate labor_gt 
-
+```
 On the Linux server, you can start a Jupyter Notebook server to use as a remote kernel, which can be accessed through the SSH tunnel:
 
 ```bash
 jupyter notebook --no-browser --port=8888
+```
