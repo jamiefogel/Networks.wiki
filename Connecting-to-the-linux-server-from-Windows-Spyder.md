@@ -58,6 +58,8 @@ This guide details how to connect Spyder running on a Windows machine to a Jupyt
      ```
    - Look for a file named `kernel-xxxx.json`. This file contains the necessary connection information for Spyder.
 
+5. **Copy the Kernel Connection File to a location accessible by Windows**:
+
 ---
 
 ## Step 3: Configure Spyder to Use the Remote Kernel
