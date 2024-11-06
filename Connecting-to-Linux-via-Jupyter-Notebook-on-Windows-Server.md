@@ -11,7 +11,14 @@
 3. **Start the SSH Connection**:
    - Go back to **Session** and click **Open** to initiate the SSH connection. This will forward traffic from `localhost:8888` on your Windows machine to the server’s `localhost:8888`.
 
+Note: I have saved this configuration in PuTTY as 10.1.1.226 - Jupyter Notebook so at this point we can just click on that. This will open a terminal and we enter out username and password.
+
 ### Step 2: Start a Jupyter Notebook on the Linux Server (Optional for Spyder Kernel)
+
+First activate our environment by entering in the PuTTY terminal 
+```bash
+conda activate labor_gt 
+
 On the Linux server, you can start a Jupyter Notebook server to use as a remote kernel, which can be accessed through the SSH tunnel:
 
 ```bash
