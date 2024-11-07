@@ -51,12 +51,14 @@ This guide details how to connect Spyder running on a Windows machine to a Jupyt
    - Open a browser on Windows and go to `http://127.0.0.1:8888` to access the Jupyter Notebook server (use the token if prompted).
    - Start a new **Python 3** notebook or console. This will create a new kernel file in the `~/.local/share/jupyter/runtime/` directory on the Linux server.
 
-4. **Locate the Kernel Connection File**:
+4. **Move the Kernel Connection File** to /NetworksGit/jupyter_kernels :
+   - First launch new PuTTY connection to 10.1.1.226. This is currently necessary because the previously-opened terminal will not return control to the keyboard (maybe I can figure out how to fix this) 
    - In the PuTTY terminal on the Linux server, run:
      ```bash
-     ls -l ~/.local/share/jupyter/runtime/
+     mv "$(ls -t ~/.local/share/jupyter/runtime/kernel* | head -n 1)" /home/DLIPEA/p13861161/labormkt/labormkt_rafaelpereira/NetworksGit/jupyter_kernels/kernel.json
      ```
-   - Look for a file named `kernel-xxxx.json`. This file contains the necessary connection information for Spyder.
+   - Look for a file named `kernel.json`. This file contains the necessary connection information for Spyder.
+   - I renamed the file to kernel.json so that it will always have the same name. This allows me to save the kernel filename in the connection file in Spyder.
 
 5. **Copy the Kernel Connection File to a location accessible by Windows**:
 
