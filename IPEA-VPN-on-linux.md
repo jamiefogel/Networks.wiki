@@ -32,3 +32,7 @@ CHECKING THE EXPIRATION DATE OF IPEA CERTIFICATES
 When it asks for password, just press enter
 
 
+RECEIVING VPN FILES
+* They are usually available at nuvem.ipea.gov.br
+* They might also send emails to webmail.ipea.gov.br
+
