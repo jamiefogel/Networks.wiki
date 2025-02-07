@@ -24,8 +24,11 @@ You should have connection to via remote desktop at this point.
 
 CHECKING THE EXPIRATION DATE OF IPEA CERTIFICATES
 * On the terminal, after navigating to the folder where the ovpn files are, run the following
+
 `openssl pkcs12 -in vpn1-UDP4-1197-p13861161.p12 -nokeys -cacerts -out ca-cert.pem`
+
 `openssl x509 -in ca-cert.pem -noout -dates`
+
 When it asks for password, just press enter
 
 
