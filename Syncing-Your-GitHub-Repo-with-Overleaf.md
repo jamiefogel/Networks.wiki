@@ -1,6 +1,5 @@
 Thought for a few seconds
 
-```markdown
 # Syncing Your GitHub Repo with Overleaf
 
 This guide shows how to link your GitHub repo **Networks** with your Overleaf project **WhatIsALaborMarket** using Git remotes. Once set up, you can seamlessly edit on GitHub, locally, or in Overleaf—and keep everything in sync.
