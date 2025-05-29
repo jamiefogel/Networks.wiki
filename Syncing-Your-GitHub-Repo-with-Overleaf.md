@@ -35,7 +35,7 @@ This guide shows how to link your GitHub repo **Networks** with your Overleaf pr
    ```bash
    git clone git@github.com:you/Networks.git
    cd Networks
-   ```
+   ```q
 
 2. **Add Overleaf as a second remote**  
    - In Overleaf: open **🔧 Menu → Git** and copy the “Git clone URL” (e.g. `https://git.overleaf.com/abcdef123456`)  
