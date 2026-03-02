@@ -7,10 +7,10 @@ This is the new way to mount directories in the graph-tool linux server as of Se
 `sudo mount -t cifs //storage6/bases/DADOS/RESTRITO/RAIS ~/rais/RAIS -o username=p13861161,rw,uid=$(id -u),gid=$(id -g)`
 
 **Deidentified RAIS**
-# Create mount point
+### Create mount point
 mkdir -p ~/rais/RAIS_desidentificada
 
-# Mount the public RAIS
+### Mount the public RAIS
 sudo mount -t cifs //storage6/bases/DADOS/PUBLICO/RAIS_desidentificada ~/rais/RAIS_desidentificada -o username=p13861161,rw,uid=$(id -u),gid=$(id -g)
 
 **WORKING DIRECTORY**
